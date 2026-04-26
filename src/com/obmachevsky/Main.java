@@ -31,40 +31,38 @@ public class Main {
         while (true) {
             System.out.println("Заполнение нового заказа.");
             System.out.print("Введите страну: ");
-            if (!(country = scanner.nextLine()).equals("end")) {
-                System.out.print("Введите город: ");
-                if (!(city = scanner.nextLine()).equals("end")) {
-                    Address currAddrOrder = new Address(country, city);
-                    if (costPerAddress.containsKey(currAddrOrder)) {
-                        while (true) {
-                            System.out.print("Введите вес (кг): ");
-                            try {
-                                weight = Integer.parseInt(scanner.nextLine());
-                            } catch (NumberFormatException numberFormatException) {
-                                System.out.println("Вы ввели некорректный вес! Повторите попытку");
-                                continue;
-                            }
-                            if (weight <= 0) {
-                                System.out.println("Вы ввели некорректный вес! Повторите попытку");
-                                continue;
-                            }
-                            break;
-                        }
-                        currCostDelivery = costPerAddress.get(currAddrOrder) * weight;
-                        uniqueCountryDelivery.add(country);
-                        System.out.println("Стоимость доставки составит: " + currCostDelivery);
-                        System.out.println("Общая стоимость всех доставок: " + (totalCostDelivery += currCostDelivery));
-                        System.out.println("Количество уникальных стран с оформленными доставками: " + uniqueCountryDelivery.size());
-                        System.out.println();
-                    } else {
-                        System.out.println("Доставки по этому адресу нет");
-                        System.out.println();
+            if ((country = scanner.nextLine()).equals("end")) {
+                break;
+            }
+            System.out.print("Введите город: ");
+            if ((city = scanner.nextLine()).equals("end")) {
+                break;
+            }
+            Address currAddrOrder = new Address(country, city);
+            if (costPerAddress.containsKey(currAddrOrder)) {
+                while (true) {
+                    System.out.print("Введите вес (кг): ");
+                    try {
+                        weight = Integer.parseInt(scanner.nextLine());
+                    } catch (NumberFormatException numberFormatException) {
+                        System.out.println("Вы ввели некорректный вес! Повторите попытку");
+                        continue;
                     }
-                } else {
+                    if (weight <= 0) {
+                        System.out.println("Вы ввели некорректный вес! Повторите попытку");
+                        continue;
+                    }
                     break;
                 }
+                currCostDelivery = costPerAddress.get(currAddrOrder) * weight;
+                uniqueCountryDelivery.add(country);
+                System.out.println("Стоимость доставки составит: " + currCostDelivery);
+                System.out.println("Общая стоимость всех доставок: " + (totalCostDelivery += currCostDelivery));
+                System.out.println("Количество уникальных стран с оформленными доставками: " + uniqueCountryDelivery.size());
+                System.out.println();
             } else {
-                break;
+                System.out.println("Доставки по этому адресу нет");
+                System.out.println();
             }
         }
         scanner.close();
